@@ -17,11 +17,7 @@
 			"Cloudflare Tunnel"
 		],
 		"images": [
-			{
-				"src": "/images/apps/workshop-mcp/cuadre.webp",
-				"width": 1200,
-				"height": 705
-			}
+			"apps/workshop-mcp/cuadre.webp"
 		],
 		"diagram": "mcp",
 		"facts": [

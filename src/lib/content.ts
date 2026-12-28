@@ -69,7 +69,7 @@ export type Project = {
 	tags?: ('client' | 'free' | 'paid' | 'production')[];
 	stack: string[];
 	links?: { kind: 'live' | 'repo' | 'docs' | 'metrics'; href: string }[];
-	images?: { src: string; width: number; height: number }[];
+	images?: string[]; // paths relative to src/assets/images/
 	diagram?: 'mcp';
 	facts?: string[];
 	es: ProjectText;
