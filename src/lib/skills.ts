@@ -8,7 +8,7 @@ type Locale = keyof typeof content;
 const flat = (locale: Locale) => content[locale].habilidades.flatMap((group) => group.items);
 
 // Extra marquee labels, given in Spanish as written in profile.md. Each must exist in habilidades.
-const extra = ['Kafka', 'PostgreSQL', 'Docker', 'Python', 'Maven'];
+const extra = ['Kafka', 'PostgreSQL', 'Docker', 'Python', 'Maven', 'MCP', 'OAuth 2.1', 'Astro'];
 
 // Labels come from the real skills. A label found in the Spanish list is translated by position.
 function localize(label: string, locale: Locale): string {
