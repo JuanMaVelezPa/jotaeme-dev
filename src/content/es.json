@@ -48,7 +48,8 @@
         "APIs REST",
         "Servicios SOAP",
         "Oracle SOA",
-        "Jasper Reports"
+        "Jasper Reports",
+        "MCP"
       ]
     },
     {
@@ -81,7 +82,8 @@
     {
       "grupo": "Frontend",
       "items": [
-        "Angular"
+        "Angular",
+        "Astro"
       ]
     },
     {
@@ -114,7 +116,8 @@
     {
       "grupo": "Seguridad",
       "items": [
-        "OTP y autenticación en dos pasos (2FA)"
+        "OTP y autenticación en dos pasos (2FA)",
+        "OAuth 2.1"
       ]
     },
     {

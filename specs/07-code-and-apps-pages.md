@@ -181,7 +181,7 @@ Differences between the plan and what was built, found during the work:
 - **Copy after the review table.** The owner approved further rows in the session: the `/apps` client-first texts, the Drive texts, the `/apps` intro and meta description, the Apps tile and the fourth service.
 - **Fonts.** Repo-style names (kebab-case) use the mono face in the card and the menu; plain titles use the sans face.
 - **Step 12** also covers `Astro` in the Frontend group (owner decision, 2026-11-24).
-- **Step 12 is pending.** On 2026-11-24, when steps 1–11 closed, the branding repo had no spec for decision 012 yet. When it is implemented there, copy its `site.json`, `es.json` and `en.json` here and check that `MCP`, `OAuth 2.1` and `Astro` show in Stack and in the globe and marquee labels.
+- **Step 12 closed by SPEC 08** (2026-12-28). On 2026-11-24, when steps 1–11 closed, the branding repo had no spec for decision 012 yet. SPEC 08 copies the career facts and the CVs, so `MCP`, `OAuth 2.1` and `Astro` show in Stack. Copying the JSON files does not change the globe or the marquee, as this step assumed: SPEC 08 adds the three labels to the marquee in `src/lib/skills.ts`, and the globe keeps its six labels (owner decision).
 
 ## Decisions
 

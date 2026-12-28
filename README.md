@@ -6,11 +6,11 @@ Personal site of **Juan Manuel Vélez Parra**, Java Backend Engineer in Medellí
 
 ## What it is
 
-A small, fast, static site with one page per language:
+A small, fast, static site with one home per language, plus `/code`, `/apps`, `/lab` and `/privacy` in both languages:
 
 - English at `/` (default) and Spanish at `/es/`, with a language switcher.
 - Fixed menu with a mobile version, a hero with a CSS 3D globe, highlights, and a technology marquee.
-- Sections: About, Experience, Stack, Services, Beyond the CV (no links yet), and Contact.
+- Sections: About, Experience, Stack, Services, Beyond the CV (each tile links to its page: Code, Apps or Lab), and Contact.
 - CV downloads in English and Spanish.
 - SEO basics: Open Graph, `hreflang`, `sitemap.xml`, and JSON-LD `Person`.
 - Installable PWA with basic offline support (see "PWA and subdomains").
@@ -45,14 +45,17 @@ Open [localhost:4321](http://localhost:4321).
 
 ```text
 src/
-├── components/   Home.astro (page body shared by both languages)
-│   ├── layout/   Nav, Logo, Loader, Footer
+├── components/   Home, Code, Apps, Lab, Privacy (page bodies shared by both languages)
+│   ├── layout/   Nav, ProjectsMenu, Logo, Loader, Footer
 │   ├── sections/ Hero, Stats, Marquee, About, Experience, Stack, Services, Ecosystem, Contact
-│   └── ui/       Globe
+│   ├── project/  ProjectCard (code and apps entries)
+│   ├── lab/      LabCard
+│   └── ui/       Globe, McpDiagram
 ├── lib/          content.ts, i18n.ts (interface labels and anchors), skills.ts
-├── content/      site.json, es.json, en.json (all profile text)
+├── content/      site.json, es.json, en.json (career facts, copied from a private repo)
+│                 copy.json, code.json, apps.json, labs.json, privacy.json (owned by this repo)
 ├── layouts/      Base.astro (head, SEO, JSON-LD)
-├── pages/        index.astro (EN), es/index.astro (ES), 404.astro, sitemap.xml.ts
+├── pages/        index.astro, code/, apps/, lab/, privacy/ (EN), the same under es/ (ES), 404.astro, sitemap.xml.ts
 └── styles/       tokens.css (brand tokens), fonts.css, loader.css, global.css
 public/
 ├── cv/           CV PDFs (EN and ES)
@@ -66,7 +69,10 @@ design/
 
 ## How the content works
 
-All profile text lives in `src/content/`. These files are copied by hand from a curated content folder in a private repository, so only content approved for publishing reaches this repo. Please edit the text there, not here.
+All profile text lives in `src/content/`, in two groups:
+
+- `site.json`, `es.json` and `en.json` hold the career facts. They are copied by hand from a curated content folder in a private repository, so only content approved for publishing reaches this repo. Please edit them there, not here.
+- `copy.json` (site copy), `code.json`, `apps.json`, `labs.json` and `privacy.json` are owned by this repo. Edit them here.
 
 Interface labels such as "About" or "Contact" live in `src/lib/i18n.ts`.
 
@@ -79,7 +85,7 @@ All colors, fonts, radii, and timings come from `src/styles/tokens.css` (a copy 
 `jotaeme.dev` is an installable PWA. It has two files, both flat in `public/` because a service worker only controls the path it is served from:
 
 - `site.webmanifest`: `id`, `start_url`, `scope`, `lang`, icons (separate `any` and `maskable` entries), and the theme and background colors.
-- `sw.js`: precaches the shell (`/`, `/es/`, fonts, icons, favicon, manifest, both CVs) and serves it offline. Pages and CV PDFs are network-first, so online visitors always get the latest version. Fonts, icons, and hashed `/_astro/` files are cache-first. It is registered from `src/layouts/Base.astro` in production builds only, so `npm run dev` is never affected.
+- `sw.js`: precaches the shell (`/`, `/es/`, `/lab/`, `/es/lab/`, fonts, icons, favicon, manifest, both CVs) and serves it offline. Pages and CV PDFs are network-first, so online visitors always get the latest version. Fonts, icons, and hashed `/_astro/` files are cache-first. It is registered from `src/layouts/Base.astro` in production builds only, so `npm run dev` is never affected.
 
 Bump `CACHE` in `public/sw.js` (`jm-shell-v1` to `jm-shell-v2`) only when the precache list changes or old assets should be dropped. It is not needed to publish new content.
 
@@ -92,7 +98,7 @@ If a change does not show up in your own browser after `npm run build && npm run
 
 ### Replicating it on a subdomain
 
-A PWA is installed per origin, so `apps.`, `free.` and `lab.jotaeme.dev` need their own manifest and service worker once they exist. They do not share the ones from the root domain. For each subdomain:
+Code, Apps and Lab are pages of this site, not subdomains. Only a project that runs has its own subdomain, such as `lab-n8n.jotaeme.dev`. A PWA is installed per origin, so a subdomain that needs to be installable needs its own manifest and service worker. It does not share the ones from the root domain. For each one:
 
 1. Copy `site.webmanifest` and `sw.js` into its `public/` folder.
 2. In the manifest, set a distinct `id`, `name`, `short_name`, and `description`. Keep `start_url` and `scope` as `/`, which is relative to the subdomain. Set `theme_color` to the subdomain accent from `tokens.css` and keep `background_color` as the page background.
