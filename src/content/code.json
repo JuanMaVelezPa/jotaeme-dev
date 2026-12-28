@@ -21,10 +21,10 @@
 			{ "kind": "metrics", "href": "https://code-branchhub-grafana.jotaeme.dev" }
 		],
 		"images": [
-			{ "src": "/images/code/branch-hub/login.webp", "width": 1440, "height": 900 },
-			{ "src": "/images/code/branch-hub/dashboard.webp", "width": 1440, "height": 900 },
-			{ "src": "/images/code/branch-hub/branches.webp", "width": 1440, "height": 900 },
-			{ "src": "/images/code/branch-hub/grafana.webp", "width": 1440, "height": 900 }
+			"code/branch-hub/login.webp",
+			"code/branch-hub/dashboard.webp",
+			"code/branch-hub/branches.webp",
+			"code/branch-hub/grafana.webp"
 		],
 		"es": {
 			"title": "branch-hub",

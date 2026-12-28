@@ -45,10 +45,11 @@ Open [localhost:4321](http://localhost:4321).
 
 ```text
 src/
+├── assets/       icons/, images/ (project screenshots, resized at build)
 ├── components/   Home, Code, Apps, Lab, Privacy (page bodies shared by both languages)
 │   ├── layout/   Nav, ProjectsMenu, Logo, Loader, Footer
 │   ├── sections/ Hero, Stats, Marquee, About, Experience, Stack, Services, Ecosystem, Contact
-│   ├── project/  ProjectCard (code and apps entries)
+│   ├── project/  ProjectCard (code and apps entries), Gallery (screenshots)
 │   ├── lab/      LabCard
 │   └── ui/       Globe, McpDiagram
 ├── lib/          content.ts, i18n.ts (interface labels and anchors), skills.ts
@@ -73,6 +74,8 @@ All profile text lives in `src/content/`, in two groups:
 
 - `site.json`, `es.json` and `en.json` hold the career facts. They are copied by hand from a curated content folder in a private repository, so only content approved for publishing reaches this repo. Please edit them there, not here.
 - `copy.json` (site copy), `code.json`, `apps.json`, `labs.json` and `privacy.json` are owned by this repo. Edit them here.
+
+In `code.json` and `apps.json`, `images` lists screenshot paths relative to `src/assets/images/`. Astro reads each file's size and generates smaller versions, and the build fails if a file is missing.
 
 Interface labels such as "About" or "Contact" live in `src/lib/i18n.ts`.
 

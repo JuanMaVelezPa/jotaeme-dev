@@ -15,18 +15,18 @@ Public personal site of Juan Manuel V√©lez Parra (Java Backend Engineer, Medell√
 
 ```text
 src/content/   site.json, es.json, en.json (career facts, copied by hand from the branding repo, do not edit here); copy.json (site copy), code.json, apps.json, labs.json, privacy.json (owned by this repo, edit here)
+src/assets/    icons/ (lab card SVGs), images/ (project screenshots, WebP: code/<id>/, apps/<id>/; apps images use fictional data only; resized at build by `astro:assets`)
 src/layouts/   Base.astro (head, SEO, JSON-LD, `js` class and loader state)
 src/components/  Home.astro, Code.astro, Apps.astro, Lab.astro, Privacy.astro (page bodies shared by both languages)
   layout/      Nav, ProjectsMenu, Logo, Loader, Footer
   sections/    Hero, Stats, Marquee, About, Experience, Stack, Services, Ecosystem, Contact
-  project/     ProjectCard (code and apps entries: engineering card, or client case when the entry has `asks`)
+  project/     ProjectCard (code and apps entries: engineering card, or client case when the entry has `asks`), Gallery (screenshots; `images` in the JSON holds paths relative to src/assets/images/)
   lab/         LabCard
   ui/          Globe, McpDiagram (inline SVG, tokens only)
 src/lib/       content.ts, i18n.ts, skills.ts (globe and marquee labels come from the skills in the JSON)
 src/styles/    tokens.css (brand tokens), fonts.css, loader.css, global.css
 src/pages/     index.astro (EN, default), es/index.astro (ES), code/, apps/, lab/, privacy/ (EN) and the same under es/ (ES), sitemap.xml.ts
 public/cv/     CV PDFs (ES and EN)
-public/images/ project screenshots, WebP: code/<id>/, apps/<id>/ (apps images use fictional data only)
 public/fonts/  self-hosted woff2 fonts (no Google Fonts)
 design/brand/  full brand kit, versioned (source of tokens, fonts, favicon, OG), never deployed or imported
 ```

@@ -3,6 +3,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import { ui } from '../../lib/i18n';
 import { getLocale, type Project } from '../../lib/content';
 import McpDiagram from '../ui/McpDiagram.astro';
+import Gallery from './Gallery.astro';
 
 interface Props {
 	project: Project;
@@ -76,25 +77,10 @@ const hasFacts = Boolean(project.facts && project.facts.length > 0);
 				</div>
 				<div class="shot">
 					{
-			project.images && project.images.length > 0 && (
-				<ul class:list={['gallery', { single: project.images.length === 1 }]} aria-label={t.gallery}>
-					{project.images.map((image, i) => (
-						<li>
-							<a href={image.src} {...external}>
-								<img
-									src={image.src}
-									width={image.width}
-									height={image.height}
-									alt={text.alts?.[i] ?? ''}
-									loading="lazy"
-									decoding="async"
-								/>
-							</a>
-						</li>
-					))}
-				</ul>
-			)
-		}
+						project.images && project.images.length > 0 && (
+							<Gallery images={project.images} alts={text.alts} label={t.gallery} />
+						)
+					}
 				</div>
 			</>
 		) : (
@@ -138,25 +124,10 @@ const hasFacts = Boolean(project.facts && project.facts.length > 0);
 						)
 					}
 					{
-			project.images && project.images.length > 0 && (
-				<ul class:list={['gallery', { single: project.images.length === 1 }]} aria-label={t.gallery}>
-					{project.images.map((image, i) => (
-						<li>
-							<a href={image.src} {...external}>
-								<img
-									src={image.src}
-									width={image.width}
-									height={image.height}
-									alt={text.alts?.[i] ?? ''}
-									loading="lazy"
-									decoding="async"
-								/>
-							</a>
-						</li>
-					))}
-				</ul>
-			)
-		}
+						project.images && project.images.length > 0 && (
+							<Gallery images={project.images} alts={text.alts} label={t.gallery} />
+						)
+					}
 				</div>
 			</>
 		)
@@ -434,44 +405,6 @@ const hasFacts = Boolean(project.facts && project.facts.length > 0);
 	.facts dt {
 		font-size: 14px;
 		color: var(--jm-muted);
-	}
-
-	/* Thumbnails, two per row; each opens the full image. */
-	.gallery {
-		display: grid;
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 0.75rem;
-		margin: 0;
-		padding: 0;
-		list-style: none;
-	}
-
-	.gallery li {
-		margin: 0;
-	}
-
-	.gallery a {
-		display: block;
-		overflow: hidden;
-		border: 1px solid var(--jm-border);
-		border-radius: var(--jm-radius-sm);
-		background: var(--jm-surface);
-	}
-
-	.gallery a:hover,
-	.gallery a:focus-visible {
-		border-color: var(--cat);
-	}
-
-	/* One screenshot fills the column, about the footprint of a 2 × 2 grid. */
-	.gallery.single {
-		grid-template-columns: minmax(0, 1fr);
-	}
-
-	.gallery img {
-		display: block;
-		width: 100%;
-		height: auto;
 	}
 
 	/* Stack: chips; each one lifts and takes the category color on hover. */

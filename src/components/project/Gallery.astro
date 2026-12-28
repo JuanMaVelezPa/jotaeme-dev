@@ -1,0 +1,78 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+	images: string[]; // paths relative to src/assets/images/
+	alts?: string[];
+	label: string;
+}
+
+const { images, alts, label } = Astro.props;
+
+const files = import.meta.glob<ImageMetadata>('/src/assets/images/**/*.webp', { eager: true, import: 'default' });
+const shots = images.map((path) => {
+	const file = files[`/src/assets/images/${path}`];
+	if (!file) throw new Error(`content: screenshot "${path}" not found in src/assets/images/`);
+	return file;
+});
+const single = shots.length === 1;
+
+// Rendered width of a screenshot. It repeats the CSS: page and card padding, borders, the column gap,
+// the 480 px and 1024 px breakpoints and the 1240 px maximum width. Update it if any of them changes.
+const sizes = single
+	? '(min-width: 1024px) 470px, (min-width: 481px) calc(100vw - 116px), calc(100vw - 76px)'
+	: '(min-width: 1024px) 228px, (min-width: 481px) calc(50vw - 65px), calc(50vw - 45px)';
+---
+
+<ul class:list={['gallery', { single }]} aria-label={label}>
+	{
+		shots.map((shot, i) => (
+			<li>
+				<a href={shot.src} target="_blank" rel="noopener noreferrer">
+					<Image src={shot} alt={alts?.[i] ?? ''} widths={[320, 480, 640, 960, shot.width]} sizes={sizes} />
+				</a>
+			</li>
+		))
+	}
+</ul>
+
+<style>
+	/* Thumbnails, two per row; each opens the full image. `--cat` comes from the card. */
+	.gallery {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.75rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.gallery li {
+		margin: 0;
+	}
+
+	.gallery a {
+		display: block;
+		overflow: hidden;
+		border: 1px solid var(--jm-border);
+		border-radius: var(--jm-radius-sm);
+		background: var(--jm-surface);
+	}
+
+	.gallery a:hover,
+	.gallery a:focus-visible {
+		border-color: var(--cat);
+	}
+
+	/* One screenshot fills the column, about the footprint of a 2 × 2 grid. */
+	.gallery.single {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.gallery img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+</style>
