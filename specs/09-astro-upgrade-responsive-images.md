@@ -1,6 +1,6 @@
 # SPEC 09 — Upgrade Astro and serve responsive screenshots
 
-> **Status:** Approved
+> **Status:** Implemented
 > **Depends on:** SPEC 07 (Implemented)
 > **Date:** 2026-12-28
 > **Objective:** Move the site to the latest Astro 7.x and serve the `/code` and `/apps` screenshots in several sizes with `astro:assets`.
@@ -113,7 +113,7 @@ The values come from the current CSS: page and card padding, borders, the column
 - [x] Every page in both languages looks the same as before at 320, 820 and 1440 px, with no horizontal overflow. The gallery border still takes the category color on hover and focus.
 - [x] The browser console shows no errors, and the site still opens offline after one visit.
 - [x] `CLAUDE.md` and `README.md` name `src/assets/images/`, and `CLAUDE.md` keeps the rule on fictional data.
-- [ ] The Cloudflare Pages preview build passes.
+- [x] The Cloudflare Pages preview build passes.
 
 ## Decisions
 
