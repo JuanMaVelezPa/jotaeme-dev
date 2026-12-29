@@ -45,7 +45,7 @@
           "id": "code",
           "estado": "Activo",
           "titulo": "Code",
-          "descripcion": "Proyectos backend con Java y Spring Boot. Branch Hub tiene demo pública, Swagger y Grafana."
+          "descripcion": "Proyectos backend con Java y Spring Boot: Branch Hub, con demo pública, y Event Bank, microservicios con Kafka."
         },
         {
           "id": "apps",
@@ -117,7 +117,7 @@
           "id": "code",
           "estado": "Active",
           "titulo": "Code",
-          "descripcion": "Backend projects with Java and Spring Boot. Branch Hub has a public demo, Swagger UI, and Grafana."
+          "descripcion": "Backend projects with Java and Spring Boot: Branch Hub, with a public demo, and Event Bank, microservices with Kafka."
         },
         {
           "id": "apps",

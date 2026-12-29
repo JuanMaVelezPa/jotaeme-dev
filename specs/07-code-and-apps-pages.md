@@ -20,7 +20,7 @@ Two projects changed what the site can show. The owner decided this on 2026-11-2
 
 **In:**
 
-- **`/code` and `/es/code`.** One card for Branch Hub with a summary, highlights, stack, links (live demo, source code, Swagger UI, Grafana), a short note on the public demo account, and screenshots. `devsu-microservicios` stays in `code.json` with `status: "soon"`: it appears in the Projects menu with a `Soon` tag and no link, and it does not appear on the page. `spring-web` is removed.
+- **`/code` and `/es/code`.** One card for Branch Hub with a summary, highlights, stack, links (live demo, source code, Swagger UI, Grafana), a short note on the public demo account, and screenshots. `<company>-microservicios` stays in `code.json` with `status: "soon"`: it appears in the Projects menu with a `Soon` tag and no link, and it does not appear on the page. `spring-web` is removed.
 - **`/apps` and `/es/apps`.** One case-study card for the workshop MCP app, written first for a business owner and a recruiter who read fast (owner decision, 2026-11-24: lead with the outcome, an analyst with the business's real data, and keep the engineering detail one click away). The card shows, in this order: the title, tags, the outcome in large type, one line on how it works, examples of what the owner asks Claude for (questions and deliverables: Excel files, decks, dashboards), how the data stays protected in plain words, a "Let's talk" button to the home contact section, and the screenshot. A closed `Technical details` section (native `<details>`) holds:
   - Tags `Client` / `Cliente` and `In production` / `En producción`. `Client` joins the `Free` / `Paid` app kinds planned in SPEC 05.
   - The problem, what was built, and the engineering decisions (auth, read-only role, audit log, data pipeline, write tools with fixed SQL, cash-closing page).
@@ -31,7 +31,7 @@ Two projects changed what the site can show. The owner decided this on 2026-11-2
 - **Home:**
   - The `code` and `apps` tiles in "Beyond the CV" become `Active` and link to their pages, like `lab`. `ecosistema.descripcion` is rewritten (it says "each project that is running has its own subdomain", which no longer explains the three tiles).
   - A fourth service in `servicios`: connecting a business's data to Claude with MCP servers (final wording from the review table).
-- **Projects menu:** the Code column shows `branch-hub` linking to `/code/` (plus `devsu-microservicios` with `Soon`). The Apps column shows the workshop case linking to `/apps/`. Each of the two columns gets "See all Code →" / "See all Apps →", like Lab. The `Soon` column state for an empty category stays in the component.
+- **Projects menu:** the Code column shows `branch-hub` linking to `/code/` (plus `<company>-microservicios` with `Soon`). The Apps column shows the workshop case linking to `/apps/`. Each of the two columns gets "See all Code →" / "See all Apps →", like Lab. The `Soon` column state for an empty category stays in the component.
 - **Footer network:** `code · apps · lab`, all three linked.
 - **Data:** `src/content/code.json` and `src/content/apps.json`, owned by this repo, like `labs.json`. `projects.json` is deleted, and the menu reads the three files.
 - **SEO:** both pages through `Base.astro` with `path="code/"` and `path="apps/"` (title, description, canonical, `hreflang`), one `<h1>` each, and `sitemap.xml` lists both.
@@ -45,7 +45,7 @@ Two projects changed what the site can show. The owner decided this on 2026-11-2
 - Naming the client, its logo, or a link to `autodiamante.jotaeme.dev`. This would need the client's written permission and a change to decision 006.
 - AI in the hero, the headline (decision 002), Stats, or the About paragraph.
 - Per-project detail pages (`/code/branch-hub`), `og` images per page, and `Free` / `Paid` apps (none exist yet).
-- Cleaning up `devsu-microservicios` and showing it on `/code`.
+- Cleaning up `<company>-microservicios` and showing it on `/code`.
 - A public demo instance of the MCP server.
 
 ## Folder structure
@@ -119,7 +119,7 @@ type ProjectText = {
 
 First content (texts come from the review table):
 
-- `code.json`: `branch-hub` (`active`, links `live` → `https://code-branchhub.jotaeme.dev`, `repo` → `https://github.com/JuanMaVelezPa/branch-hub`, `docs` → `https://code-branchhub.jotaeme.dev/swagger-ui.html`, `metrics` → `https://code-branchhub-grafana.jotaeme.dev`; four images), and `devsu-microservicios` (`soon`, no links).
+- `code.json`: `branch-hub` (`active`, links `live` → `https://code-branchhub.jotaeme.dev`, `repo` → `https://github.com/JuanMaVelezPa/branch-hub`, `docs` → `https://code-branchhub.jotaeme.dev/swagger-ui.html`, `metrics` → `https://code-branchhub-grafana.jotaeme.dev`; four images), and `<company>-microservicios` (`soon`, no links).
 - `apps.json`: `workshop-mcp` (`active`, tags `client` and `production`, no links, `diagram: "mcp"`, two images, facts `11` tools and `3` connected systems, plus "in production since November 2026" in the highlights).
 
 New labels in `src/lib/i18n.ts`, one block per page like `lab`: `meta`, `title`, `intro`, `list`, `stack`, `highlights`, link names per `kind` (`Live demo`, `Source code`, `API docs`, `Grafana`), tag names (`Client`, `Free`, `Paid`, `In production`), and `projectsMenu.seeAll` reused for Code and Apps.
@@ -136,7 +136,7 @@ The `id` `workshop-mcp` and every file name and alt text under `public/images/ap
 ## Implementation plan
 
 1. **Baseline.** Run `npm run build` and save `dist/` outside the repo. Take Playwright screenshots of the home tiles, the Projects menu and the footer at 360 and 1280 px, in EN and ES.
-2. **Data files, same menu.** Create `code.json` and `apps.json` (`branch-hub` and `devsu-microservicios` as `soon`, and `workshop-mcp` as `soon`, with placeholder texts), type them in `content.ts`, delete `projects.json`, and make `ProjectsMenu.astro` read the three files. The menu looks as it does today, except that `spring-web` becomes `branch-hub`. `npm run build` passes.
+2. **Data files, same menu.** Create `code.json` and `apps.json` (`branch-hub` and `<company>-microservicios` as `soon`, and `workshop-mcp` as `soon`, with placeholder texts), type them in `content.ts`, delete `projects.json`, and make `ProjectsMenu.astro` read the three files. The menu looks as it does today, except that `spring-web` becomes `branch-hub`. `npm run build` passes.
 3. **Review table.** Write `specs/07-copy-review.md` with every new or changed text: `copy.json` (`ecosistema.descripcion`, `ecosistema.titular` if needed, the `code` and `apps` tiles' `estado` and `descripcion`, the new `servicios` item), `code.json` and `apps.json` texts and alts, and the new `i18n.ts` labels and meta. Follow the SPEC 05 copy rules, plus: name no client, no ITC in any AI text, and only defensible technical claims. **Stop.** The owner decides each row. Nothing changes until every row has a decision.
 4. **Apply copy.** Write the approved rows into `copy.json`, `code.json`, `apps.json` and `i18n.ts`. Delete `specs/07-copy-review.md`.
 5. **Card and `/code`.** Build `ProjectCard.astro` (based on `LabCard.astro`: tags, links with `target="_blank"` and `rel="noopener noreferrer"`, an optional note, gallery, facts), `Code.astro`, and both `/code` pages. Add the Branch Hub WebP images. Set `branch-hub` to `active`.
@@ -157,7 +157,7 @@ The `id` `workshop-mcp` and every file name and alt text under `public/images/ap
 - [x] `grep -rni "diamante" src public dist` returns nothing, and neither does a grep for the real business names in `catalog/` of the private repo.
 - [x] No workshop image shows a real customer, supplier, staff name, business figure, logo or the `autodiamante.jotaeme.dev` host. The owner approved each image.
 - [x] `grep -rn "spring-web" src` returns nothing. `src/content/projects.json` no longer exists.
-- [x] Projects menu: Code shows `branch-hub` linking to `/code/` (`/es/code/` in ES) and `devsu-microservicios` with `Soon` and no `<a>`. Apps shows the workshop case linking to `/apps/`. Both columns have a "See all" link. Lab does not change.
+- [x] Projects menu: Code shows `branch-hub` linking to `/code/` (`/es/code/` in ES) and `<company>-microservicios` with `Soon` and no `<a>`. Apps shows the workshop case linking to `/apps/`. Both columns have a "See all" link. Lab does not change.
 - [x] Adding an `active` object to `code.json` or `apps.json` adds a card to its page and an item to the menu, with no component change. A `soon` object adds only a menu item with `Soon`.
 - [x] The Ecosystem tiles `code`, `apps` and `lab` are all `Active` and link to their pages. The footer network links all three.
 - [x] Services shows four items, with no horizontal overflow at 320 px.
@@ -187,7 +187,7 @@ Differences between the plan and what was built, found during the work:
 
 - **Yes:** one spec for `/code` and `/apps`. They share the card, the data shape and the menu wiring, and splitting them would duplicate the work. It overrides the "each gets its own spec" line of SPEC 05 and `CLAUDE.md`. The owner chose this.
 - **Yes:** Branch Hub replaces `spring-web`. It is the same project, updated. **No:** keeping both.
-- **Yes:** `devsu-microservicios` stays as `Soon` in the menu and off the page until it is cleaned up. The "no page, no link" rule holds.
+- **Yes:** `<company>-microservicios` stays as `Soon` in the menu and off the page until it is cleaned up. The "no page, no link" rule holds.
 - **Yes:** an anonymous client ("an auto-repair business in Medellín"). The repo is public, and decision 006 lists only four clients. **No:** naming it, which needs written permission from the client and a change to decision 006. **No:** a made-up project name that hides who the client is but still reads as a brand.
 - **Yes:** show the AI work fully, framed as backend engineering. It meets the condition that decision 004 set ("when there is a project"). The owner wants to make the most of it, and every claim (OAuth 2.1, read-only role, audit log, data pipeline) can be defended in an interview. **No:** AI in the headline, the hero or Stats, "AI Engineer", or unbacked skills. Those bans from decisions 004 and 010 stay.
 - **Yes:** a fourth service about MCP servers in the home. `copy.json` is owned here. **No:** changing the headline (decision 002).
@@ -218,6 +218,6 @@ Differences between the plan and what was built, found during the work:
 - The branding-repo spec (decision 012, skills, CV and LinkedIn).
 - Naming the client or linking to its server.
 - AI in the headline, the hero, Stats or About.
-- Per-project detail pages, `og` images per page, `Free` / `Paid` apps, the `devsu-microservicios` cleanup, and a public MCP demo.
+- Per-project detail pages, `og` images per page, `Free` / `Paid` apps, the `<company>-microservicios` cleanup, and a public MCP demo.
 
 Each one, if it lands, goes in its own spec.

@@ -18,7 +18,7 @@ The project categories also change. This is a decision of the owner:
 
 - **Categories are pages, not subdomains.** `/lab` exists, and `/code` and `/apps` come later. Only a project that runs gets its own subdomain (`lab-n8n.jotaeme.dev`).
 - **`free` merges into `apps`.** Visitors group things by what they are, not by price. Each app gets a `Free` or `Paid` tag on its own page. This leaves one empty category instead of two.
-- **`code` is new.** It holds backend projects that show engineering skill, starting with `spring-web` and `devsu-microservicios`. For a recruiter, this is the strongest proof of Java backend work.
+- **`code` is new.** It holds backend projects that show engineering skill, starting with `spring-web` and `<company>-microservicios`. For a recruiter, this is the strongest proof of Java backend work.
 - **`apps` stays `apps`, not "Clients" or "Products".** It holds things the owner sells or licenses, and client work as case studies when a client allows it. "Clients" was rejected for three reasons. On a page that names BBVA and Banco de Bogotá, it reads as the employer's clients. An empty "Clients · Soon" reads as "has no clients". It may also look like freelance work next to a full-time job. This closes the open "apps → products" item of SPEC 04.
 - **`lab` stays.** It holds personal infrastructure that only the owner uses (`lab-n8n`).
 
@@ -35,7 +35,7 @@ Text ownership also changes. This is a decision of the owner:
 - **Mobile nav (≤ 820 px):** the bar shows only the logo and a burger icon (three lines that become an X), with the accessible names "Open menu" / "Close menu". The panel holds the section links, Projects (as an accordion), the language switch and "Let's talk" as a full-width button at the end. The panel fills the screen height below the bar and locks page scroll while it is open. Without JavaScript, the links stay visible as today.
 - **Language switch in the panel:** two clear options (`English` · `Español`), with the active one marked and `aria-current`. The desktop `EN / ES` switch does not change.
 - **Projects menu on desktop (> 820 px):** "Projects" becomes a disclosure button. It opens a full-width panel under the bar, with one column per category in the order Code · Apps · Lab. It opens on click, Enter or Space, and also on hover. It closes on Escape, on an outside click, when the pointer leaves the nav, and when focus leaves the panel. Each column shows:
-  - **Code:** `spring-web` and `devsu-microservicios` as plain text with a `Soon` tag. No links until their page exists.
+  - **Code:** `spring-web` and `<company>-microservicios` as plain text with a `Soon` tag. No links until their page exists.
   - **Apps:** only `Soon`.
   - **Lab:** each lab from `labs.json` with its status dot. The item links to its `live` URL (new tab, `rel="noopener noreferrer"`). A "See all Lab →" link goes to `/lab/` or `/es/lab/`.
   - The panel also has a link to the home `#ecosystem` / `#ecosistema` section.
@@ -51,7 +51,7 @@ Text ownership also changes. This is a decision of the owner:
 
 **Out of scope (for future specs):**
 
-- The `/code` and `/apps` pages and their content. Each gets its own spec and its own design. Cleaning up the `spring-web` and `devsu-microservicios` repos on GitHub comes before `/code`.
+- The `/code` and `/apps` pages and their content. Each gets its own spec and its own design. Cleaning up the `spring-web` and `<company>-microservicios` repos on GitHub comes before `/code`.
 - Links to GitHub repos in the menu.
 - Legal or privacy pages and cookie banners.
 - Copy on LinkedIn, GitHub, the CV and the email signature. None of them changes.
@@ -135,7 +135,7 @@ First content:
 ```json
 [
 	{ "id": "spring-web", "category": "code", "name": "spring-web", "order": 1 },
-	{ "id": "devsu-microservicios", "category": "code", "name": "devsu-microservicios", "order": 2 }
+	{ "id": "<company>-microservicios", "category": "code", "name": "<company>-microservicios", "order": 2 }
 ]
 ```
 
@@ -206,7 +206,7 @@ The owner decision is one of: `approve`, `edit: <text>` or `reject` (keep the cu
 - [x] With the mobile panel open, the page behind does not scroll. Escape closes the panel and returns focus to the burger. Tapping a link closes it.
 - [x] The mobile panel contains the section links, the Projects accordion, `English` · `Español` with the active one marked `aria-current="true"`, and "Let's talk" as the last element.
 - [x] On desktop, "Projects" is a `<button>` with `aria-expanded`. Click, Enter and Space toggle the panel. Hovering opens it. Escape closes it and returns focus to the button. An outside click closes it. Moving focus past its last link closes it.
-- [x] The panel shows Code (`spring-web`, `devsu-microservicios`, each with `Soon` and no `<a>`), Apps (`Soon`, no `<a>`), and Lab (`lab-n8n` linking to `https://lab-n8n.jotaeme.dev` with `target="_blank"` and `rel="noopener noreferrer"`, plus "See all Lab" linking to `/lab/` in EN and `/es/lab/` in ES).
+- [x] The panel shows Code (`spring-web`, `<company>-microservicios`, each with `Soon` and no `<a>`), Apps (`Soon`, no `<a>`), and Lab (`lab-n8n` linking to `https://lab-n8n.jotaeme.dev` with `target="_blank"` and `rel="noopener noreferrer"`, plus "See all Lab" linking to `/lab/` in EN and `/es/lab/` in ES).
 - [x] Adding an active lab to `labs.json` adds it to the Lab column with no component change. Adding an object to `projects.json` adds it to its column.
 - [x] With JavaScript disabled, "Projects" is a link to the home ecosystem section and every nav link is reachable.
 - [x] At ≥ 768 px, the footer is one row. Below 768 px it takes at most two lines. It contains no legal or privacy text. Its network list is `code · apps · lab`, and only `lab` has an `<a>`.
@@ -255,7 +255,7 @@ Differences between the plan and what was built, found during the work:
 - **Yes:** `apps`, not "Clients", "Products" or "Work". See "Why this spec exists". "Work" was also rejected because it clashes with the Experience section.
 - **Yes:** category names are the same in EN and ES and match the URLs. Descriptions are translated.
 - **Yes:** empty categories show a `Soon` column, so the visitor sees the whole map.
-- **No:** links to the `spring-web` and `devsu-microservicios` repos. They need cleanup first, and the rule "no page, no link" stays.
+- **No:** links to the `spring-web` and `<company>-microservicios` repos. They need cleanup first, and the rule "no page, no link" stays.
 - **Yes:** `projects.json` owned by this repo, like `labs.json`. Menu items are project data, not profile copy.
 - **Yes:** rename `--jm-free` to `--jm-code` instead of adding an alias. `code` takes the place of `free`, so the green moves with it and no new color is added. **No:** keeping `--jm-free` with an alias on top, which leaves a dead name in the code.
 - **Yes:** `--jm-available` for the hero status dot. It is the same green, but a status should not be named after a category.
