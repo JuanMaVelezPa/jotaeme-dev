@@ -35,7 +35,7 @@ State on 2026-12-28, checked with `diff` and `cmp`:
 - The globe labels in the hero.
 - The site copy (`copy.json`), including the Stack title.
 - The claude.ai screenshot for `/apps`.
-- `devsu-microservicios` on `/code`. It stays as `Soon`.
+- `<company>-microservicios` on `/code`. It stays as `Soon`.
 - A script that replaces the manual copy between the two repos.
 - Any change in the branding repo, and LinkedIn.
 
@@ -104,7 +104,7 @@ The rest of the README keeps its text.
 - **Yes:** `MCP` counts as a backend integration skill, not an AI skill (branding decision 012). `CLAUDE.md` must say so, because its AI rule lists the only places where AI may appear.
 - **Yes:** correct the README here (owner decision, 2026-12-28). The repo is public and recruiters can read it. **No:** rewriting it.
 - **No:** bumping `CACHE` in `public/sw.js`. The precache list does not change, and pages and PDFs are network-first, so online visitors get the new version.
-- **No:** the claude.ai screenshot and `devsu-microservicios` (owner decision, 2026-12-28). Both depend on work outside this repo and would hold back an update that is ready.
+- **No:** the claude.ai screenshot and `<company>-microservicios` (owner decision, 2026-12-28). Both depend on work outside this repo and would hold back an update that is ready.
 
 ## Risks
 
@@ -117,7 +117,7 @@ The rest of the README keeps its text.
 
 - Changes to the globe, the hero or `copy.json`.
 - The claude.ai screenshot for `/apps`.
-- `devsu-microservicios` on `/code`.
+- `<company>-microservicios` on `/code`.
 - A sync script between the two repos.
 - LinkedIn and any other change in the branding repo.
 

@@ -64,19 +64,60 @@
 		}
 	},
 	{
-		"id": "devsu-microservicios",
+		"id": "event-bank",
 		"order": 2,
-		"status": "soon",
-		"stack": [],
+		"status": "active",
+		"stack": [
+			"Java 25",
+			"Spring Boot 4",
+			"PostgreSQL",
+			"Kafka",
+			"Flyway",
+			"Testcontainers",
+			"ArchUnit",
+			"Prometheus",
+			"Grafana",
+			"Docker Compose"
+		],
+		"links": [
+			{ "kind": "repo", "href": "https://github.com/JuanMaVelezPa/event-bank" },
+			{ "kind": "architecture", "href": "https://github.com/JuanMaVelezPa/event-bank/blob/main/docs/architecture.md" }
+		],
+		"images": [
+			"code/event-bank/grafana.webp",
+			"code/event-bank/swagger-account-service.webp"
+		],
 		"es": {
-			"title": "devsu-microservicios",
-			"summary": "",
-			"highlights": []
+			"title": "event-bank",
+			"summary": "Dos microservicios bancarios orientados a eventos para clientes, cuentas, movimientos y extractos: Spring Boot 4 con Java 25 y Kafka.",
+			"highlights": [
+				"Los servicios nunca se llaman entre sí: el de cuentas mantiene su propia copia de los clientes, actualizada por Kafka.",
+				"Sin actualizaciones perdidas: cada movimiento bloquea la fila de su cuenta. Una prueba envía 200 depósitos, 20 a la vez, y verifica que todos cuenten.",
+				"Outbox transaccional: el cambio de un cliente y su evento se guardan en la misma transacción de base de datos.",
+				"Consumidor idempotente con 3 reintentos y dead-letter topic, para que un evento con error no bloquee a los demás.",
+				"Pruebas sobre PostgreSQL real con Testcontainers, y una prueba de ArchUnit que rompe el build si el código de negocio importa la API o la infraestructura."
+			],
+			"note": "Sin demo pública: la API no tiene autenticación. Se ejecuta en tu equipo con Docker Compose e incluye datos de ejemplo.",
+			"alts": [
+				"Dashboard de Grafana con operaciones de clientes, eventos del outbox, movimientos y rechazos por fondos insuficientes.",
+				"Swagger UI del servicio de cuentas, con los endpoints de reportes y movimientos."
+			]
 		},
 		"en": {
-			"title": "devsu-microservicios",
-			"summary": "",
-			"highlights": []
+			"title": "event-bank",
+			"summary": "Two event-driven banking microservices for customers, accounts, transactions, and statements: Spring Boot 4 on Java 25 and Kafka.",
+			"highlights": [
+				"The services never call each other: the accounts service keeps its own copy of the customers, updated through Kafka.",
+				"No lost updates: each transaction locks its account row. A test sends 200 deposits, 20 at a time, and checks that every one counts.",
+				"A transactional outbox: a customer change and its event are saved in the same database transaction.",
+				"An idempotent consumer with 3 retries and a dead-letter topic, so a bad event does not block the rest.",
+				"Tests on real PostgreSQL with Testcontainers, and an ArchUnit test that fails the build if the business code imports the API or the infrastructure."
+			],
+			"note": "No public demo: the API has no authentication. It runs on your machine with Docker Compose and includes sample data.",
+			"alts": [
+				"Grafana dashboard with customer operations, outbox events, transactions, and rejections for insufficient funds.",
+				"Swagger UI of the accounts service, with the report and transaction endpoints."
+			]
 		}
 	}
 ]

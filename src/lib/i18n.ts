@@ -46,10 +46,10 @@ export const ui = {
 		code: {
 			meta: {
 				title: 'Code · Juan Manuel Vélez Parra',
-				description: 'Backend projects by Juan Manuel Vélez Parra: Branch Hub, with Spring Boot 4, Java 25, Kafka, and Angular, with a public demo and the code on GitHub.',
+				description: 'Backend projects by Juan Manuel Vélez Parra with Java 25, Spring Boot 4, and Kafka: Branch Hub, with a public demo, and the Event Bank microservices.',
 			},
 			title: 'Code',
-			intro: 'Backend projects built like production systems. Each one has a demo, API docs, and the code on GitHub.',
+			intro: 'Backend projects built like production systems, with the code and the technical decisions on GitHub.',
 			list: 'Code projects',
 		},
 		apps: {
@@ -65,7 +65,7 @@ export const ui = {
 		project: {
 			stack: 'Stack',
 			highlights: 'Highlights',
-			links: { live: 'Live demo', repo: 'Source code', docs: 'API docs', metrics: 'Grafana' },
+			links: { live: 'Live demo', repo: 'Source code', docs: 'API docs', metrics: 'Grafana', architecture: 'Architecture' },
 			tags: { client: 'Client', free: 'Free', paid: 'Paid', production: 'In production' },
 			facts: 'Technical figures',
 			gallery: 'Screenshots',
@@ -143,10 +143,10 @@ export const ui = {
 		code: {
 			meta: {
 				title: 'Code · Juan Manuel Vélez Parra',
-				description: 'Proyectos backend de Juan Manuel Vélez Parra: Branch Hub, con Spring Boot 4, Java 25, Kafka y Angular, con demo pública y código en GitHub.',
+				description: 'Proyectos backend de Juan Manuel Vélez Parra con Java 25, Spring Boot 4 y Kafka: Branch Hub, con demo pública, y los microservicios de Event Bank.',
 			},
 			title: 'Code',
-			intro: 'Proyectos backend hechos como en producción. Cada uno tiene demo, documentación de la API y código en GitHub.',
+			intro: 'Proyectos backend hechos como en producción, con el código y las decisiones técnicas en GitHub.',
 			list: 'Proyectos de código',
 		},
 		apps: {
@@ -162,7 +162,7 @@ export const ui = {
 		project: {
 			stack: 'Stack',
 			highlights: 'Destacados',
-			links: { live: 'Demo en vivo', repo: 'Código fuente', docs: 'Docs de la API', metrics: 'Grafana' },
+			links: { live: 'Demo en vivo', repo: 'Código fuente', docs: 'Docs de la API', metrics: 'Grafana', architecture: 'Arquitectura' },
 			tags: { client: 'Cliente', free: 'Gratis', paid: 'De pago', production: 'En producción' },
 			facts: 'Cifras técnicas',
 			gallery: 'Capturas de pantalla',

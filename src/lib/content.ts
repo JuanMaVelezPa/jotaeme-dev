@@ -68,7 +68,7 @@ export type Project = {
 	status: 'active' | 'soon';
 	tags?: ('client' | 'free' | 'paid' | 'production')[];
 	stack: string[];
-	links?: { kind: 'live' | 'repo' | 'docs' | 'metrics'; href: string }[];
+	links?: { kind: 'live' | 'repo' | 'docs' | 'metrics' | 'architecture'; href: string }[];
 	images?: string[]; // paths relative to src/assets/images/
 	diagram?: 'mcp';
 	facts?: string[];
