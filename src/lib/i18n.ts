@@ -65,7 +65,7 @@ export const ui = {
 		project: {
 			stack: 'Stack',
 			highlights: 'Highlights',
-			links: { live: 'Live demo', repo: 'Source code', docs: 'API docs', metrics: 'Grafana', architecture: 'Architecture' },
+			links: { live: 'Live demo', repo: 'Source code', docs: 'API docs', metrics: 'Grafana', architecture: 'Architecture', release: 'Latest release' },
 			tags: { client: 'Client', free: 'Free', paid: 'Paid', production: 'In production' },
 			facts: 'Technical figures',
 			gallery: 'Screenshots',
@@ -162,7 +162,7 @@ export const ui = {
 		project: {
 			stack: 'Stack',
 			highlights: 'Destacados',
-			links: { live: 'Demo en vivo', repo: 'Código fuente', docs: 'Docs de la API', metrics: 'Grafana', architecture: 'Arquitectura' },
+			links: { live: 'Demo en vivo', repo: 'Código fuente', docs: 'Docs de la API', metrics: 'Grafana', architecture: 'Arquitectura', release: 'Última versión' },
 			tags: { client: 'Cliente', free: 'Gratis', paid: 'De pago', production: 'En producción' },
 			facts: 'Cifras técnicas',
 			gallery: 'Capturas de pantalla',
