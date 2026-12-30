@@ -13,7 +13,7 @@
       "titulo": "Dónde he trabajado"
     },
     "stack": {
-      "titulo": "Lo que uso en producción",
+      "titulo": "Con lo que trabajo",
       "descripcion": "De la API a la base de datos, de punta a punta."
     },
     "servicios": [
@@ -85,7 +85,7 @@
       "titulo": "Where I've worked"
     },
     "stack": {
-      "titulo": "What I use in production",
+      "titulo": "What I work with",
       "descripcion": "From the API to the database, end to end."
     },
     "servicios": [

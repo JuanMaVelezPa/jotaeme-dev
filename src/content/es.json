@@ -35,7 +35,8 @@
         "Python",
         "PL/SQL",
         "JavaScript",
-        "HTML/CSS"
+        "HTML/CSS",
+        "TypeScript"
       ]
     },
     {
@@ -64,7 +65,11 @@
         "Maven",
         "Gradle",
         "JUnit",
-        "Mockito"
+        "Mockito",
+        "Testcontainers",
+        "ArchUnit",
+        "Vitest",
+        "Playwright"
       ]
     },
     {
@@ -83,7 +88,9 @@
       "grupo": "Frontend",
       "items": [
         "Angular",
-        "Astro"
+        "Astro",
+        "React",
+        "Next.js"
       ]
     },
     {
@@ -91,7 +98,9 @@
       "items": [
         "Oracle Database",
         "PostgreSQL",
-        "PL/SQL"
+        "PL/SQL",
+        "Flyway",
+        "Supabase"
       ]
     },
     {
@@ -101,7 +110,10 @@
         "WebLogic Server",
         "Docker",
         "Git",
-        "CI/CD"
+        "CI/CD",
+        "GitHub Actions",
+        "Prometheus",
+        "Grafana"
       ]
     },
     {
