@@ -46,10 +46,10 @@ export const ui = {
 		code: {
 			meta: {
 				title: 'Code · Juan Manuel Vélez Parra',
-				description: 'Backend projects by Juan Manuel Vélez Parra with Java 25, Spring Boot 4, and Kafka: Branch Hub, with a public demo, and the Event Bank microservices.',
+				description: 'Projects by Juan Manuel Vélez Parra: Java 25 and Spring Boot 4 backends with Kafka, Branch Hub and Event Bank, and Arcade Vault, a full-stack web app.',
 			},
 			title: 'Code',
-			intro: 'Backend projects built like production systems, with the code and the technical decisions on GitHub.',
+			intro: 'Java backends and a full-stack web app, built like production systems. The code and the technical decisions are on GitHub.',
 			list: 'Code projects',
 		},
 		apps: {
@@ -143,10 +143,10 @@ export const ui = {
 		code: {
 			meta: {
 				title: 'Code · Juan Manuel Vélez Parra',
-				description: 'Proyectos backend de Juan Manuel Vélez Parra con Java 25, Spring Boot 4 y Kafka: Branch Hub, con demo pública, y los microservicios de Event Bank.',
+				description: 'Proyectos de Juan Manuel Vélez Parra: backends con Java 25, Spring Boot 4 y Kafka, Branch Hub y Event Bank, y Arcade Vault, una app web full stack.',
 			},
 			title: 'Code',
-			intro: 'Proyectos backend hechos como en producción, con el código y las decisiones técnicas en GitHub.',
+			intro: 'Backends en Java y una app web full stack, hechos como en producción. El código y las decisiones técnicas están en GitHub.',
 			list: 'Proyectos de código',
 		},
 		apps: {

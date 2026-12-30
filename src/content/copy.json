@@ -45,7 +45,7 @@
           "id": "code",
           "estado": "Activo",
           "titulo": "Code",
-          "descripcion": "Proyectos backend con Java y Spring Boot: Branch Hub, con demo pública, y Event Bank, microservicios con Kafka."
+          "descripcion": "Backends con Java y Spring Boot: Branch Hub, con demo pública, y Event Bank, microservicios con Kafka. Además, Arcade Vault, una app web full stack."
         },
         {
           "id": "apps",
@@ -117,7 +117,7 @@
           "id": "code",
           "estado": "Active",
           "titulo": "Code",
-          "descripcion": "Backend projects with Java and Spring Boot: Branch Hub, with a public demo, and Event Bank, microservices with Kafka."
+          "descripcion": "Java and Spring Boot backends: Branch Hub, with a public demo, and Event Bank, microservices with Kafka. Plus Arcade Vault, a full-stack web app."
         },
         {
           "id": "apps",

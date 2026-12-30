@@ -124,5 +124,68 @@
 				"Swagger UI of the accounts service, with the report and transaction endpoints."
 			]
 		}
+	},
+	{
+		"id": "arcade-vault",
+		"order": 3,
+		"status": "active",
+		"stack": [
+			"Next.js 16",
+			"React 19",
+			"TypeScript",
+			"Supabase",
+			"PostgreSQL",
+			"Vitest",
+			"Playwright",
+			"GitHub Actions"
+		],
+		"links": [
+			{ "kind": "live", "href": "https://arcade-vault.jotaeme.dev" },
+			{ "kind": "repo", "href": "https://github.com/JuanMaVelezPa/arcade-vault" },
+			{ "kind": "architecture", "href": "https://github.com/JuanMaVelezPa/arcade-vault#architecture" },
+			{ "kind": "release", "href": "https://github.com/JuanMaVelezPa/arcade-vault/releases/latest" }
+		],
+		"images": [
+			"code/arcade-vault/home.webp",
+			"code/arcade-vault/games.webp",
+			"code/arcade-vault/player.webp",
+			"code/arcade-vault/game-detail.webp"
+		],
+		"es": {
+			"title": "arcade-vault",
+			"summary": "Arcade en línea full stack con cinco juegos retro, cuentas de jugador y tablas de puntajes: Next.js 16 y PostgreSQL en Supabase.",
+			"highlights": [
+				"Seguridad por fila en todas las tablas: cada jugador solo puede guardar puntajes en su propia cuenta, y el nombre lo pone la base de datos, no el navegador.",
+				"Cada puntaje se revisa dos veces: primero en la server action y luego con las reglas de la base de datos.",
+				"Cinco motores de juego en TypeScript puro detrás de un contrato común, así que React no depende de las reglas de ningún juego.",
+				"Probado en cada pull request con GitHub Actions: pruebas unitarias con Vitest y de punta a punta con Playwright sobre una base de datos creada desde las migraciones. CodeQL analiza el código.",
+				"Hecho spec por spec con Claude Code: yo dirijo el trabajo, apruebo cada spec y reviso cada cambio. La IA es mi herramienta y las decisiones son mías. Los specs están en el repo."
+			],
+			"note": "Puedes jugar sin cuenta. Solo la necesitas para guardar un puntaje.",
+			"alts": [
+				"Portada de Arcade Vault, con el título «The classic arcade is back» en letras de píxeles.",
+				"Página de juegos con buscador, categorías y la portada de cada juego.",
+				"Partida de Tetris con el estilo neón, con puntaje, nivel y líneas.",
+				"Página de Tetris con su descripción y los diez mejores puntajes."
+			]
+		},
+		"en": {
+			"title": "arcade-vault",
+			"summary": "A full-stack online arcade with five retro games, player accounts and leaderboards: Next.js 16 and PostgreSQL on Supabase.",
+			"highlights": [
+				"Row level security on every table: a player can only save scores to their own account, and the database sets the player name, not the browser.",
+				"Every score is checked twice: first in the server action, then by the rules of the database.",
+				"Five game engines in plain TypeScript behind one shared contract, so React does not depend on the rules of any game.",
+				"Tested on every pull request with GitHub Actions: Vitest unit tests, and Playwright end-to-end tests on a database built from the migrations. CodeQL scans the code.",
+				"Built spec by spec with Claude Code: I direct the work, approve each spec and review every change. AI is my tool, and the decisions are mine. The specs are in the repo."
+			],
+			"note": "You can play without an account. You only need one to save a score.",
+			"alts": [
+				"Arcade Vault home page, with the title \"The classic arcade is back\" in pixel letters.",
+				"Games page with a search box, categories and the cover of each game.",
+				"A Tetris game in the neon skin, with score, level and lines.",
+				"Tetris page with its description and the ten best scores."
+			]
+		}
 	}
 ]
