@@ -10,15 +10,18 @@
 			"Kafka",
 			"Flyway",
 			"Testcontainers",
-			"Angular 21",
+			"Angular 22",
 			"Prometheus",
-			"Grafana"
+			"Grafana",
+			"GitHub Actions"
 		],
 		"links": [
 			{ "kind": "live", "href": "https://code-branchhub.jotaeme.dev" },
 			{ "kind": "repo", "href": "https://github.com/JuanMaVelezPa/branch-hub" },
 			{ "kind": "docs", "href": "https://code-branchhub.jotaeme.dev/swagger-ui.html" },
-			{ "kind": "metrics", "href": "https://code-branchhub-grafana.jotaeme.dev" }
+			{ "kind": "metrics", "href": "https://code-branchhub-grafana.jotaeme.dev" },
+			{ "kind": "architecture", "href": "https://github.com/JuanMaVelezPa/branch-hub/blob/main/docs/architecture.md" },
+			{ "kind": "release", "href": "https://github.com/JuanMaVelezPa/branch-hub/releases/latest" }
 		],
 		"images": [
 			"code/branch-hub/login.webp",
@@ -28,17 +31,17 @@
 		],
 		"es": {
 			"title": "branch-hub",
-			"summary": "App full stack para gestionar las sucursales de una empresa, hecha como un sistema de producción: Spring Boot 4 con Java 25 y Angular 21.",
+			"summary": "App full stack para gestionar las sucursales de una empresa, hecha como un sistema de producción: Spring Boot 4 con Java 25 y Angular 22.",
 			"highlights": [
 				"Clean Architecture en la API: los casos de uso no dependen de Spring Data ni de tipos web.",
-				"Seguridad por defecto: JWT de vida corta solo en memoria, cookie de refresco HttpOnly, roles, bloqueo de cuenta y log de auditoría.",
+				"Seguridad por defecto: JWT de vida corta solo en memoria, refresh tokens de un solo uso en una cookie HttpOnly, sesiones que el logout cierra en el servidor, límites de peticiones por IP y roles.",
 				"Outbox transaccional hacia Kafka, con un consumidor idempotente, reintentos y dead-letter topic.",
 				"Observable de punta a punta: logs JSON con id de transacción, métricas con Micrometer, dashboard en Grafana y alertas con Alertmanager.",
-				"Pruebas en cada nivel: unitarias, de integración con Testcontainers sobre PostgreSQL, Vitest en la SPA y Playwright de punta a punta."
+				"Probada en cada pull request con GitHub Actions: pruebas unitarias, de integración con Testcontainers sobre PostgreSQL, Vitest en la SPA y Playwright de punta a punta sobre la app en ejecución. CodeQL analiza el código."
 			],
 			"note": "La demo tiene una cuenta pública con rol APP_ADMIN. Los datos son de ejemplo y se reinician cada sábado a las 10:00 (hora de Colombia).",
 			"alts": [
-				"Página de inicio de sesión de Branch Hub, con el dibujo de un mapa de rutas.",
+				"Página de inicio de sesión de Branch Hub, con el dibujo de un mapa de rutas y una tarjeta con la cuenta pública de la demo.",
 				"Dashboard con el total de sucursales y usuarios, y la actividad reciente.",
 				"Lista paginada de sucursales con código, nombre, ciudad y estado.",
 				"Dashboard de Grafana con logins, comandos, duración de casos de uso y el outbox."
@@ -46,17 +49,17 @@
 		},
 		"en": {
 			"title": "branch-hub",
-			"summary": "A full-stack app to manage a company's branches, built like a production system: Spring Boot 4 on Java 25 and Angular 21.",
+			"summary": "A full-stack app to manage a company's branches, built like a production system: Spring Boot 4 on Java 25 and Angular 22.",
 			"highlights": [
 				"Clean Architecture in the API: the use cases do not depend on Spring Data or web types.",
-				"Secure by default: a short-lived JWT kept only in memory, an HttpOnly refresh cookie, roles, account lockout, and an audit log.",
+				"Secure by default: a short-lived JWT kept only in memory, single-use refresh tokens in an HttpOnly cookie, sessions that logout closes on the server, rate limits per IP, and roles.",
 				"A transactional outbox to Kafka, with an idempotent consumer, retries, and a dead-letter topic.",
 				"Observable end to end: JSON logs with a transaction id, Micrometer metrics, a Grafana dashboard, and Alertmanager alerts.",
-				"Tested at every level: unit tests, Testcontainers integration tests on PostgreSQL, Vitest for the SPA, and Playwright end-to-end tests."
+				"Tested on every pull request with GitHub Actions: unit tests, Testcontainers integration tests on PostgreSQL, Vitest for the SPA, and Playwright end-to-end tests on the running app. CodeQL scans the code."
 			],
 			"note": "The demo has a public account with the APP_ADMIN role. The data is sample data and resets every Saturday at 10:00 (Colombia time).",
 			"alts": [
-				"Branch Hub sign-in page, with a route-map drawing.",
+				"Branch Hub sign-in page, with a route-map drawing and a card with the public demo account.",
 				"Dashboard with the branch and user totals and the recent activity.",
 				"Paged branch list with code, name, city, and status.",
 				"Grafana dashboard with logins, commands, use case duration, and the outbox."
@@ -77,11 +80,13 @@
 			"ArchUnit",
 			"Prometheus",
 			"Grafana",
-			"Docker Compose"
+			"Docker Compose",
+			"GitHub Actions"
 		],
 		"links": [
 			{ "kind": "repo", "href": "https://github.com/JuanMaVelezPa/event-bank" },
-			{ "kind": "architecture", "href": "https://github.com/JuanMaVelezPa/event-bank/blob/main/docs/architecture.md" }
+			{ "kind": "architecture", "href": "https://github.com/JuanMaVelezPa/event-bank/blob/main/docs/architecture.md" },
+			{ "kind": "release", "href": "https://github.com/JuanMaVelezPa/event-bank/releases/latest" }
 		],
 		"images": [
 			"code/event-bank/grafana.webp",
@@ -95,7 +100,7 @@
 				"Sin actualizaciones perdidas: cada movimiento bloquea la fila de su cuenta. Una prueba envía 200 depósitos, 20 a la vez, y verifica que todos cuenten.",
 				"Outbox transaccional: el cambio de un cliente y su evento se guardan en la misma transacción de base de datos.",
 				"Consumidor idempotente con 3 reintentos y dead-letter topic, para que un evento con error no bloquee a los demás.",
-				"Pruebas sobre PostgreSQL real con Testcontainers, y una prueba de ArchUnit que rompe el build si el código de negocio importa la API o la infraestructura."
+				"Probado en cada pull request con GitHub Actions: Testcontainers sobre PostgreSQL real, una prueba de ArchUnit que mantiene el código de negocio libre de la API y la infraestructura, y una ejecución de Postman contra ambos servicios y Kafka. CodeQL analiza el código."
 			],
 			"note": "Sin demo pública: la API no tiene autenticación. Se ejecuta en tu equipo con Docker Compose e incluye datos de ejemplo.",
 			"alts": [
@@ -111,7 +116,7 @@
 				"No lost updates: each transaction locks its account row. A test sends 200 deposits, 20 at a time, and checks that every one counts.",
 				"A transactional outbox: a customer change and its event are saved in the same database transaction.",
 				"An idempotent consumer with 3 retries and a dead-letter topic, so a bad event does not block the rest.",
-				"Tests on real PostgreSQL with Testcontainers, and an ArchUnit test that fails the build if the business code imports the API or the infrastructure."
+				"Tested on every pull request with GitHub Actions: Testcontainers on real PostgreSQL, an ArchUnit test that keeps the business code free of the API and the infrastructure, and a Postman run against both services and Kafka. CodeQL scans the code."
 			],
 			"note": "No public demo: the API has no authentication. It runs on your machine with Docker Compose and includes sample data.",
 			"alts": [
